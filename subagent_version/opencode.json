@@ -1,0 +1,104 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "vllm": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "vLLM local",
+      "options": {
+        "baseURL": "http://127.0.0.1:8011/v1",
+        "apiKey": "EMPTY"
+      },
+      "models": {
+        "qwen3.6-35b-a3b": {
+          "name": "Qwen3.6-35B-A3B",
+          "tool_call": true,
+          "reasoning": true,
+          "limit": {
+            "context": 65536,
+            "output": 8192
+          }
+        },
+        "qwen3.6-35b-a3b-nothink": {
+          "name": "Qwen3.6-35B-A3B (no thinking)",
+          "tool_call": true,
+          "reasoning": false,
+          "limit": {
+            "context": 65536,
+            "output": 8192
+          },
+          "options": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          }
+        }
+      }
+    }
+  },
+  "agent": {
+    "proposer": {
+      "description": "Answers and argues; must get its argument reviewed by both critics via the task tool",
+      "mode": "primary",
+      "model": "vllm/qwen3.6-35b-a3b",
+      "prompt": "{file:./prompts/proposer.md}",
+      "temperature": 0.7,
+      "steps": 40,
+      "permission": {
+        "*": "deny",
+        "edit": "deny",
+        "bash": "deny",
+        "external_directory": "deny",
+        "read": "deny",
+        "grep": "deny",
+        "glob": "deny",
+        "websearch": "allow",
+        "webfetch": "allow",
+        "task": {
+          "*": "deny",
+          "critic-logic": "allow",
+          "critic-facts": "allow"
+        }
+      }
+    },
+    "critic-logic": {
+      "description": "Logic critic: checks that every inference step of an argument follows. Send it the question and the full argument JSON.",
+      "mode": "subagent",
+      "model": "vllm/qwen3.6-35b-a3b",
+      "prompt": "{file:./prompts/critic-logic.md}",
+      "temperature": 0.7,
+      "steps": 8,
+      "permission": {
+        "*": "deny",
+        "edit": "deny",
+        "bash": "deny",
+        "external_directory": "deny",
+        "read": "deny",
+        "grep": "deny",
+        "glob": "deny",
+        "websearch": "deny",
+        "webfetch": "deny",
+        "task": "deny"
+      }
+    },
+    "critic-facts": {
+      "description": "Fact critic: verifies every fact step of an argument online. Send it the question and the full argument JSON.",
+      "mode": "subagent",
+      "model": "vllm/qwen3.6-35b-a3b-nothink",
+      "prompt": "{file:./prompts/critic-facts.md}",
+      "temperature": 0.7,
+      "steps": 16,
+      "permission": {
+        "*": "deny",
+        "edit": "deny",
+        "bash": "deny",
+        "external_directory": "deny",
+        "read": "deny",
+        "grep": "deny",
+        "glob": "deny",
+        "websearch": "allow",
+        "webfetch": "allow",
+        "task": "deny"
+      }
+    }
+  }
+}

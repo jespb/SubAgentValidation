@@ -42,20 +42,13 @@
       "prompt": "You are an autonomous agent in a multi-agent system. You may use read-only tools to gather evidence: websearch and webfetch for the internet, read/grep/glob for local files. You can never modify anything. Use tools only when they help verify an answer; always end your turn with the requested JSON object.",
       "temperature": 0.7,
       "steps": 8,
-      "tools": {
-        "*": false,
-        "read": true,
-        "grep": true,
-        "glob": true,
-        "webfetch": true,
-        "websearch": true
-      },
       "permission": {
-        "webfetch": "allow",
-        "websearch": "allow",
+        "*": "deny",
         "read": "allow",
         "grep": "allow",
         "glob": "allow",
+        "webfetch": "allow",
+        "websearch": "allow",
         "edit": "deny",
         "bash": "deny",
         "external_directory": "deny"
@@ -67,20 +60,13 @@
       "prompt": "You are an autonomous agent in a multi-agent system. You never modify anything. Always end your turn with the requested JSON object. Use websearch/webfetch (and read/grep/glob for local files) to establish facts.",
       "temperature": 0.7,
       "steps": 8,
-      "tools": {
-        "*": false,
-        "read": true,
-        "grep": true,
-        "glob": true,
-        "webfetch": true,
-        "websearch": true
-      },
       "permission": {
-        "webfetch": "allow",
-        "websearch": "allow",
+        "*": "deny",
         "read": "allow",
         "grep": "allow",
         "glob": "allow",
+        "webfetch": "allow",
+        "websearch": "allow",
         "edit": "deny",
         "bash": "deny",
         "external_directory": "deny"
@@ -92,20 +78,13 @@
       "prompt": "You are an autonomous agent in a multi-agent system. You never modify anything. Always end your turn with the requested JSON object. Use websearch/webfetch to verify factual claims.",
       "temperature": 0.7,
       "steps": 8,
-      "tools": {
-        "*": false,
-        "websearch": true,
-        "webfetch": true
-      },
       "permission": {
-        "webfetch": "allow",
+        "*": "deny",
         "websearch": "allow",
+        "webfetch": "allow",
         "edit": "deny",
         "bash": "deny",
-        "external_directory": "deny",
-        "read": "deny",
-        "grep": "deny",
-        "glob": "deny"
+        "external_directory": "deny"
       }
     },
     "critic-logic": {
@@ -114,18 +93,11 @@
       "prompt": "You are an autonomous agent in a multi-agent system. You never modify anything. Always end your turn with the requested JSON object. You have no tools; reason carefully.",
       "temperature": 0.7,
       "steps": 8,
-      "tools": {
-        "*": false
-      },
       "permission": {
+        "*": "deny",
         "edit": "deny",
         "bash": "deny",
-        "external_directory": "deny",
-        "webfetch": "deny",
-        "websearch": "deny",
-        "read": "deny",
-        "grep": "deny",
-        "glob": "deny"
+        "external_directory": "deny"
       }
     }
   }
