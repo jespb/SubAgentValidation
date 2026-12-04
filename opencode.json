@@ -1,0 +1,132 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "vllm": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "vLLM local",
+      "options": {
+        "baseURL": "http://127.0.0.1:8011/v1",
+        "apiKey": "EMPTY"
+      },
+      "models": {
+        "qwen3.6-35b-a3b": {
+          "name": "Qwen3.6-35B-A3B",
+          "tool_call": true,
+          "reasoning": true,
+          "limit": {
+            "context": 65536,
+            "output": 8192
+          }
+        },
+        "qwen3.6-35b-a3b-nothink": {
+          "name": "Qwen3.6-35B-A3B (no thinking)",
+          "tool_call": true,
+          "reasoning": false,
+          "limit": {
+            "context": 65536,
+            "output": 8192
+          },
+          "options": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          }
+        }
+      }
+    }
+  },
+  "agent": {
+    "debater": {
+      "description": "Read-only reasoning agent for the MAS debate (local files + internet)",
+      "mode": "primary",
+      "prompt": "You are an autonomous agent in a multi-agent system. You may use read-only tools to gather evidence: websearch and webfetch for the internet, read/grep/glob for local files. You can never modify anything. Use tools only when they help verify an answer; always end your turn with the requested JSON object.",
+      "temperature": 0.7,
+      "steps": 8,
+      "tools": {
+        "*": false,
+        "read": true,
+        "grep": true,
+        "glob": true,
+        "webfetch": true,
+        "websearch": true
+      },
+      "permission": {
+        "webfetch": "allow",
+        "websearch": "allow",
+        "read": "allow",
+        "grep": "allow",
+        "glob": "allow",
+        "edit": "deny",
+        "bash": "deny",
+        "external_directory": "deny"
+      }
+    },
+    "proposer": {
+      "description": "Proposer: argues for an answer (web + read-only tools)",
+      "mode": "primary",
+      "prompt": "You are an autonomous agent in a multi-agent system. You never modify anything. Always end your turn with the requested JSON object. Use websearch/webfetch (and read/grep/glob for local files) to establish facts.",
+      "temperature": 0.7,
+      "steps": 8,
+      "tools": {
+        "*": false,
+        "read": true,
+        "grep": true,
+        "glob": true,
+        "webfetch": true,
+        "websearch": true
+      },
+      "permission": {
+        "webfetch": "allow",
+        "websearch": "allow",
+        "read": "allow",
+        "grep": "allow",
+        "glob": "allow",
+        "edit": "deny",
+        "bash": "deny",
+        "external_directory": "deny"
+      }
+    },
+    "critic-facts": {
+      "description": "Fact critic: verifies factual claims online",
+      "mode": "primary",
+      "prompt": "You are an autonomous agent in a multi-agent system. You never modify anything. Always end your turn with the requested JSON object. Use websearch/webfetch to verify factual claims.",
+      "temperature": 0.7,
+      "steps": 8,
+      "tools": {
+        "*": false,
+        "websearch": true,
+        "webfetch": true
+      },
+      "permission": {
+        "webfetch": "allow",
+        "websearch": "allow",
+        "edit": "deny",
+        "bash": "deny",
+        "external_directory": "deny",
+        "read": "deny",
+        "grep": "deny",
+        "glob": "deny"
+      }
+    },
+    "critic-logic": {
+      "description": "Logic critic: checks inferences, no tools",
+      "mode": "primary",
+      "prompt": "You are an autonomous agent in a multi-agent system. You never modify anything. Always end your turn with the requested JSON object. You have no tools; reason carefully.",
+      "temperature": 0.7,
+      "steps": 8,
+      "tools": {
+        "*": false
+      },
+      "permission": {
+        "edit": "deny",
+        "bash": "deny",
+        "external_directory": "deny",
+        "webfetch": "deny",
+        "websearch": "deny",
+        "read": "deny",
+        "grep": "deny",
+        "glob": "deny"
+      }
+    }
+  }
+}
